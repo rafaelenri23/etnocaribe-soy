@@ -55,7 +55,7 @@ nav .boton{padding:12px 18px;font-size:1rem}
 .consejos{background:#fff;padding-block:96px}.consejos-inicio{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(32px,6vw,88px);align-items:center}
 .consejos h2{margin-bottom:24px}.consejos-inicio p{margin-bottom:18px;max-width:62ch}.consejos ul{list-style:none;padding:0;margin:8px 0 24px}
 .consejos li{font-weight:900;font-size:1.15rem;line-height:1.35;padding:12px 0;border-bottom:2px solid var(--claro)}.consejos .boton{margin-top:10px}.consejos .boton:hover{background:var(--azul);color:#fff}
-.consejos-inicio img{aspect-ratio:4/5}.consejos-fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+.consejos-inicio img{aspect-ratio:6/5}.consejos-fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
 
 .trabajos{padding-block:96px;background:url(img/tejido-claro.svg) right -260px top -260px/760px no-repeat}
 .galeria{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
