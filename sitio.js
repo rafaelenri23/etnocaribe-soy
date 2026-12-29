@@ -46,9 +46,16 @@ document.querySelectorAll('.ruleta, .pase').forEach(grupo => {
 // Filtro de contratos
 const filtros = document.querySelector('.filtros');
 filtros.hidden = false;
+// En el celular se ven cinco y un botón muestra los demás
+const lista = document.querySelector('.contratos'), todos = document.querySelector('.todos'), angosto = matchMedia('(max-width: 820px)');
+const recortar = si => { lista.classList.toggle('corta', si); todos.hidden = !si; };
+recortar(angosto.matches);
+angosto.addEventListener('change', e => recortar(e.matches));
+todos.addEventListener('click', () => { recortar(false); lista.children[5].querySelector('summary').focus(); });
 filtros.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
+  recortar(false);
   filtros.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
   document.querySelectorAll('.contratos > li').forEach(li => { li.hidden = !!b.dataset.ver && !li.dataset.tema.split(' ').includes(b.dataset.ver); });
 });
@@ -59,7 +66,7 @@ if ('IntersectionObserver' in window) {
     const ver = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('vista'); ver.unobserve(e.target); }
     }), { rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('section:not(.portada) h2, .comedor .pase, figure, .cifras > div, .derechos, .proyectos article, .mujer, .lista > div')
+    document.querySelectorAll('section:not(.portada) h2, .comedor .pase, figure, .cifras > div, .derechos, .diplomado, .hechos li, .proyectos article, .mujer, .lista > div')
       .forEach(e => { if (e.getBoundingClientRect().top > innerHeight) { e.classList.add('aparece'); ver.observe(e); } });
   }
   // El botón flotante se esconde donde ya está el formulario
