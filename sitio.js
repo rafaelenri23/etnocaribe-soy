@@ -43,13 +43,23 @@ document.querySelectorAll('.ruleta, .pase').forEach(grupo => {
   programar();
 });
 
+// Filtro de contratos
+const filtros = document.querySelector('.filtros');
+filtros.hidden = false;
+filtros.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  filtros.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.querySelectorAll('.contratos > li').forEach(li => { li.hidden = !!b.dataset.ver && !li.dataset.tema.split(' ').includes(b.dataset.ver); });
+});
+
 // Las secciones aparecen al bajar
 if ('IntersectionObserver' in window) {
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const ver = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('vista'); ver.unobserve(e.target); }
     }), { rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('section:not(.portada) h2, .comedor .pase, figure, .cifras > div, .entidades, .proyectos article, .mujer, .lista > div')
+    document.querySelectorAll('section:not(.portada) h2, .comedor .pase, figure, .cifras > div, .derechos, .proyectos article, .mujer, .lista > div')
       .forEach(e => { if (e.getBoundingClientRect().top > innerHeight) { e.classList.add('aparece'); ver.observe(e); } });
   }
   // El botón flotante se esconde donde ya está el formulario
